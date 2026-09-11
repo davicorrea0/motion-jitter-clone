@@ -10,6 +10,7 @@ import { DEFAULT_TRACK_TRANSFORM, TRACK_END, type BlendMode, type MotionTrack } 
 import { SCENE_CAMERA_DEFAULTS, sanitizeSceneCamera, type SceneCameraState } from '@/lib/sceneCamera';
 import { SHIPPED_COMPOSES, isShippedCompose } from '@/lib/composes';
 import { createGradientSpec, legacyColorsForGradient, normalizeGradientSpec, type GradientSpec } from '@/lib/gradient';
+import type { LookDocument } from '@/lib/lookDocument';
 
 // ---------- canvas dimension helpers ----------
 export const ASPECTS: Record<string, [number, number]> = {
@@ -168,6 +169,8 @@ export interface SceneState {
   setActiveTemplate: (id: string) => void;
   setEasing: (easing: EasingSpec) => void;
   resetValues: () => void;
+  // Drop a copied/shared look onto the ACTIVE layer. See lib/lookDocument.
+  applyLook: (look: LookDocument) => void;
 
   // ---- track actions ----
   setActiveTrack: (id: string) => void;
@@ -561,6 +564,57 @@ export const useSceneStore = create<SceneState>((set, get) => ({
     }),
 
   setEasing: (easing) => set((s) => withTrack(s, s.activeTrackId, { easing })),
+
+  // A look lands on the ACTIVE layer and nothing else: the rest of the stack,
+  // the media and the layer windows are the person's own work and a paste must
+  // not touch them. Deliberately NOT routed through setActiveTemplate — that
+  // one pins a duration, a canvas and a card shape per family, which is right
+  // for a fresh pick and wrong here, where the look already says what those
+  // should be.
+  applyLook: (look) =>
+    set((s) => {
+      const values = { ...defaultsFor(look.templateId), ...look.values };
+      // A blank project has no track to patch, so the look becomes Layer 1 —
+      // the same rule the first template pick follows.
+      const layers = s.tracks.length === 0
+        ? (() => {
+          const first = makeTrack(look.templateId, 'Layer 1', { values, easing: look.easing });
+          return projectActive([first], first.id);
+        })()
+        : withTrack(s, s.activeTrackId, { templateId: look.templateId, values, easing: look.easing });
+      return {
+        ...layers,
+        ...(look.cardShape !== undefined ? { cardShape: look.cardShape } : {}),
+        ...(look.aspect !== undefined ? { aspect: look.aspect } : {}),
+        ...(look.width && look.height ? { width: look.width, height: look.height } : {}),
+        ...(look.duration !== undefined ? { duration: look.duration } : {}),
+        ...(look.fps !== undefined ? { fps: look.fps } : {}),
+        // `userSet` travels as true: a look carries a background on purpose, so
+        // a later template pick must not overwrite it with a family default.
+        ...(look.background ? {
+          background: {
+            ...s.background,
+            ...look.background,
+            userSet: true,
+            gradientSpec: normalizeGradientSpec(
+              look.background.gradientSpec, look.background.color, look.background.color2,
+            ),
+          },
+        } : {}),
+        // Fresh instance ids, so pasting the same look twice makes two effects
+        // instead of two rows that share an id.
+        ...(look.effects ? {
+          effects: look.effects.map((e) => ({
+            instanceId: nid('fx'),
+            effectId: e.effectId,
+            enabled: e.enabled,
+            values: { ...e.values },
+            scope: e.scope ?? 'scene',
+          })),
+        } : {}),
+        frame: 0,
+      };
+    }),
 
   // "Reset all values": restore the active track template's declared defaults + easing.
   resetValues: () =>
