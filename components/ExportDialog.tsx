@@ -16,7 +16,10 @@ interface OutputFile { name: string; url: string; blob?: Blob }
 
 // WebM replaced the old 'both': it encodes entirely in this tab through
 // WebCodecs, whereas 'both' only ever meant "run the pipeline twice".
-type Fmt = 'mp4' | 'gif' | 'webm';
+// PNG is the one format that needs neither a server nor WebCodecs: a canvas
+// can always paint itself into one. 'png' is the frame on screen; 'pngseq' is
+// every frame, written straight to a folder rather than held in memory.
+type Fmt = 'mp4' | 'gif' | 'webm' | 'png' | 'pngseq';
 type Res = '720p' | '1080p' | '2k' | '4k' | 'exact';
 type Phase = 'idle' | 'preparing' | 'capturing' | 'encoding' | 'done' | 'error';
 
@@ -101,7 +104,9 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
   // gifenc — so a build with no API routes can still export. What genuinely
   // still needs the server is muxing an audio track, and making MP4 on a
   // browser that has no WebCodecs at all.
-  const needsServer = format !== 'gif' && (!hasWebCodecs || !!audioUrl);
+  // PNG joins GIF on the list of things this browser can finish by itself.
+  const stillFormats: Fmt[] = ['gif', 'png', 'pngseq'];
+  const needsServer = !stillFormats.includes(format) && (!hasWebCodecs || !!audioUrl);
   const serverUnavailable = IS_STATIC_EXPORT && needsServer;
 
   // The mobile export page mirrors the existing renderer instead of creating
@@ -132,6 +137,28 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
   // File System Access API — Chromium (Edge/Chrome) only. Lets the user pick a
   // destination folder; falls back to the download links when unavailable.
   const canPickDir = typeof window !== 'undefined' && 'showDirectoryPicker' in window;
+
+  // The live canvas is a WebGL surface the renderer paints over on the next
+  // frame, and `toBlob` resolves later — so copy first and encode the copy.
+  // Encoding the live one races the sequence and yields duplicated frames.
+  const pngBlob = (src: HTMLCanvasElement): Promise<Blob> => {
+    const copy = document.createElement('canvas');
+    copy.width = src.width;
+    copy.height = src.height;
+    copy.getContext('2d')?.drawImage(src, 0, 0);
+    return new Promise((resolve, reject) => {
+      copy.toBlob((b) => (b ? resolve(b) : reject(new Error('the frame could not be encoded as PNG'))), 'image/png');
+    });
+  };
+
+  // One picker call, two callers: saving finished files, and opening a folder
+  // to stream a sequence into. The `id`/`startIn` dance is explained at its
+  // other use below.
+  const pickFolder = () => window.showDirectoryPicker({
+    ...(pickerIgnoresMemory ? {} : { id: 'motion-exports' }),
+    mode: 'readwrite',
+    startIn: 'downloads',
+  });
 
   const fileBytes = async (file: OutputFile): Promise<Blob> => {
     if (file.blob) return file.blob; // WebCodecs result — already local
@@ -181,11 +208,7 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
         // decide. That also forgets the last folder, which is worth keeping, so
         // it is not dropped up front: the first attempt remembers, and an
         // attempt that came back empty-handed retries without it.
-        const dir = await window.showDirectoryPicker({
-          ...(pickerIgnoresMemory ? {} : { id: 'motion-exports' }),
-          mode: 'readwrite',
-          startIn: 'downloads',
-        });
+        const dir = await pickFolder();
         for (const file of outputs) {
           const handle = await dir.getFileHandle(file.name, { create: true });
           const writable = await handle.createWritable();
@@ -258,6 +281,8 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
     // GIF is pure JS and always works here. The two video formats need
     // WebCodecs, and an audio track is the one job only the server can do.
     const canEncodeInBrowser = wantsGif || (supportsWebCodecs() && !s.audioUrl);
+    const wantsStill = format === 'png';
+    const wantsSequence = format === 'pngseq';
 
     // One capture pass: prepare the video cards, hold the hi-res backing store
     // for the duration, and put everything back however it exits.
@@ -282,6 +307,71 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
       renderer.renderFrame(f);
       return renderer.extractCanvas();
     };
+
+    // ---- PNG: the two exports that need nothing but a canvas ----
+    if (wantsStill || wantsSequence) {
+      const stamp = Date.now().toString(36);
+      try {
+        if (wantsStill) {
+          // The frame on screen, at export resolution. No loop, no encoder,
+          // and it works on a static build and in a browser with no WebCodecs.
+          const blob = await capturePass(async () => {
+            const canvas = await drawFrame(s.frame);
+            setCaptured(1);
+            return pngBlob(canvas);
+          });
+          setEngine('browser');
+          setOutputs([{ name: `motion_${stamp}_f${s.frame}.png`, url: URL.createObjectURL(blob), blob }]);
+          setPhase('done');
+          if (wasPlaying) s.setPlaying(true);
+          return;
+        }
+
+        // A sequence is written frame by frame into a folder chosen BEFORE the
+        // render starts. Holding it in memory instead would mean ~240 PNGs at
+        // export resolution — hundreds of megabytes for one eight-second clip,
+        // and a list of 240 download links nobody can use. That is also why
+        // this is the one export that refuses to run without the folder API.
+        let dir: FileSystemDirectoryHandle;
+        try {
+          dir = await pickFolder();
+        } catch (e: any) {
+          // Cancelling and being refused a folder arrive as the same error.
+          setErr(e?.name === 'AbortError'
+            ? 'No folder chosen, so nothing was written. Some folders are off limits to the browser — drive roots, Windows, Program Files and your user folder itself.'
+            : String(e?.message ?? e));
+          setPhase('error');
+          if (wasPlaying) s.setPlaying(true);
+          return;
+        }
+        const pad = String(totalFrames).length;
+        await capturePass(async () => {
+          for (let f = 0; f < totalFrames; f++) {
+            const canvas = await drawFrame(f);
+            const blob = await pngBlob(canvas);
+            const handle = await dir.getFileHandle(
+              `motion_${stamp}_${String(f + 1).padStart(pad, '0')}.png`, { create: true },
+            );
+            const writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            setCaptured(f + 1);
+          }
+        });
+        setEngine('browser');
+        // Nothing to hand back as a download: the frames are already on disk.
+        setOutputs([]);
+        setSavedTo(`${dir.name} — ${totalFrames} PNG${totalFrames === 1 ? '' : 's'}`);
+        setPhase('done');
+        if (wasPlaying) s.setPlaying(true);
+        return;
+      } catch (e: any) {
+        setErr(String(e?.message ?? e));
+        setPhase('error');
+        if (wasPlaying) s.setPlaying(true);
+        return;
+      }
+    }
 
     if (canEncodeInBrowser) {
       try {
@@ -435,8 +525,21 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
               </label>
               <div className="ctl-input">
                 <div className="pills pills-fit">
-                  {(['mp4', 'gif', 'webm'] as Fmt[]).map((f) => (
-                    <button key={f} className={`pill ${format === f ? 'active' : ''}`} onClick={() => setFormat(f)}>{f.toUpperCase()}</button>
+                  {/* PNG SEQ is offered only where a folder can be picked: it
+                      writes frame by frame rather than holding the whole
+                      sequence in memory, so without that API there is nothing
+                      to write into. */}
+                  {(['mp4', 'gif', 'webm', 'png', ...(canPickDir ? ['pngseq'] : [])] as Fmt[]).map((f) => (
+                    <button
+                      key={f}
+                      className={`pill ${format === f ? 'active' : ''}`}
+                      onClick={() => setFormat(f)}
+                      title={f === 'png' ? 'The frame on screen, as a still'
+                        : f === 'pngseq' ? 'Every frame as a numbered PNG, written into a folder you pick'
+                          : undefined}
+                    >
+                      {f === 'pngseq' ? 'PNG SEQ' : f.toUpperCase()}
+                    </button>
                   ))}
                 </div>
               </div>
