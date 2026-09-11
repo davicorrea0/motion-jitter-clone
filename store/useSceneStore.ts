@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import { defaultsFor, easingFor, templates } from '@/templates';
-import { carouselReferenceDurations } from '@/templates/carousel';
 import type { EasingSpec } from '@/lib/easing';
 import type { CropFocus } from '@/lib/crop';
 import type { EffectScope } from '@/lib/types';
@@ -9,6 +8,7 @@ import { idbPut, idbGet, idbDelete } from '@/lib/assetDb';
 import { DEFAULT_TRACK_TRANSFORM, TRACK_END, type BlendMode, type MotionTrack } from '@/lib/tracks';
 import { SCENE_CAMERA_DEFAULTS, sanitizeSceneCamera, type SceneCameraState } from '@/lib/sceneCamera';
 import { SHIPPED_COMPOSES, isShippedCompose } from '@/lib/composes';
+import { presetSceneFor } from '@/lib/presetScene';
 import { createGradientSpec, legacyColorsForGradient, normalizeGradientSpec, type GradientSpec } from '@/lib/gradient';
 
 // ---------- canvas dimension helpers ----------
@@ -386,145 +386,12 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   // ACTIVE track switches — the other layers keep their own motion.
   setActiveTemplate: (id) =>
     set((s) => {
-      const group = templates[id]?.meta.group;
-      const isStickerPreset = id.startsWith('stickers-');
-      const isPosterPreset = id.startsWith('poster-');
-      // Catalogue grouping can change independently of a preset's timing.
-      // Carousel 3D now lives in Spinner but keeps its authored duration below.
-      const isSpinnerPreset = /^(spinner|hinge|fan)-/.test(id);
-      const posterDuration = id === 'poster-04' || id === 'poster-05' ? 13
-        : id === 'poster-06' ? 22 : 21;
-      const stickerDuration = id === 'stickers-01' ? 36 : id === 'stickers-02' ? 5 : 13;
-      // The reference authors a Duration per spinner preset, and what that
-      // really pins is the SECONDS PER CARD: its belt advances one slot per
-      // step, so the cadence is duration/count and the same 18s clip is a third
-      // slower on a 6-card belt than on a 9-card one. These are its authored
-      // numbers — 2s per card everywhere except the Hinge subfamily, which runs
-      // 1.33s (1s at count 12, 1.25s on Hinge 05).
-      const spinnerDuration = id === 'spinner-06' ? 80
-        : id === 'spinner-03' || id === 'spinner-05' ? 64
-          : id === 'spinner-04' ? 36
-            : id === 'fan-01' ? 24
-              : id === 'fan-03' ? 18
-                : id === 'hinge-05' ? 15
-                  // Hinge 01-04 at count 9/12, and Spinner 01/02 + Fan 02 at count 6.
-                  : 12;
-      // Flicker/Pulse 03-12 (`flicker-r01..r10`) each bake a cards/sec `speed`
-      // computed from the reference's own clip length (see templates/flicker.ts
-      // refFlicker). That rate only lands on the intended lap count when the
-      // scene duration matches the length it was measured at — left at
-      // whatever duration the previous template used, most of them drift off
-      // their authored cadence, and the short ones (3-4s) can end up repeating
-      // extra laps in a still-short clip and read as "too fast". Pin it, same
-      // as Spinner/Sticker/Poster do above.
-      const isPulseRefPreset = id.startsWith('flicker-r');
-      const pulseDuration = id === 'flicker-r02' ? 4 : id === 'flicker-r10' ? 3
-        : (id === 'flicker-r06' || id === 'flicker-r07' || id === 'flicker-r08' || id === 'flicker-r09') ? 8
-          : 6; // flicker-r01, r03, r04, r05
-      // Flip advances one card every `stepTime` seconds, but `loopCycles` snaps
-      // the clip to a whole number of passes through the pool — so the authored
-      // 2s step only survives when the clip is a multiple of count * stepTime.
-      // At the app's default 8s, all six presets would silently run their step
-      // in 1.33s instead. The reference's own clip is 12s for exactly this
-      // reason (6 cards x 2s), so pin it, as Pulse above does.
-      const isFlipPreset = group === 'Flip';
-      // Orbit 3D's ported presets, same story as Spinner's: the reference
-      // authors a Duration per preset and what it pins is the SECONDS PER CARD,
-      // because its ring advances one slot per step. Left at whatever duration
-      // the previous template used, every one of them reads at the wrong
-      // cadence — and the ones that step (a curve plus a Hold) stop landing on
-      // their own beat, which is the whole character of the Carousel and
-      // Lightroom subfamilies. Its own numbers, off its preset table:
-      const ORBIT_3D_DURATION: Record<string, number> = {
-        'orbit-3d-04': 20, 'orbit-3d-05': 20, 'orbit-3d-06': 18, 'orbit-3d-07': 36,
-        'orbit-3d-08': 36, 'orbit-3d-09': 36,
-        'orbit-3d-10': 20, 'orbit-3d-11': 20, 'orbit-3d-12': 11.25, 'orbit-3d-13': 25,
-        'orbit-3d-14': 7.5,
-        'orbit-3d-15': 20, 'orbit-3d-16': 20, 'orbit-3d-17': 20, 'orbit-3d-18': 30,
-        'orbit-3d-19': 18, 'orbit-3d-20': 18, 'orbit-3d-21': 36, 'orbit-3d-22': 36,
-        'orbit-3d-23': 20, 'orbit-3d-24': 10, 'orbit-3d-25': 10, 'orbit-3d-26': 10,
-        'orbit-3d-27': 12,
-      };
-      // Its artboard is per preset too — square for five of the six Pure
-      // presets, 4:5 for the rest — and the ring is framed against the frame's
-      // half-HEIGHT, so the canvas ratio decides how much of the ring the
-      // sides show. Only the ported presets pin it; orbit-3d-01..03 are ours
-      // and leave the user's canvas alone.
-      const ORBIT_3D_SQUARE = new Set(['orbit-3d-04', 'orbit-3d-05', 'orbit-3d-07', 'orbit-3d-08', 'orbit-3d-09']);
-      const orbitDuration = ORBIT_3D_DURATION[id];
-      const isOrbit3dPreset = orbitDuration !== undefined;
-      // The Arc is the reference's other ported engine (its Wheel category, our
-      // Ferris group): a row of cards on the rim of a very large wheel. Its
-      // Pause and Stagger are authored in SECONDS against a specific clip
-      // length, so the clip is what has to be pinned — at another duration the
-      // pause eats a different share of each step and Arc 01's settle turns
-      // into a drift.
-      const ARC_DURATION: Record<string, number> = {
-        'arc-01': 4.2, 'arc-02': 13.5, 'arc-03': 13.5,
-      };
-      const arcDuration = ARC_DURATION[id];
-      const isArcPreset = arcDuration !== undefined;
-      // The reference's Wheel, same reasoning again: its ring advances one slot
-      // per step, so what its Duration pins is the seconds per card. Its own
-      // artboard for the family is 1:1 (the family default, which none of the
-      // five presets overrides).
-      const WHEEL_R_DURATION: Record<string, number> = {
-        'wheel-r01': 20, 'wheel-r02': 12, 'wheel-r03': 12, 'wheel-r04': 10, 'wheel-r05': 12,
-      };
-      // Revolve and Proximity, the reference's Spin and Proximity families.
-      // Both author their cadence as a CLIP LENGTH: Revolve turns 180 degrees
-      // every duration/count seconds, and Proximity walks its whole path once
-      // per duration. Left at whatever the previous template used, Revolve's
-      // step lands on the wrong beat and Proximity laps its tour at the wrong
-      // speed — the same reason Pulse and Flip are pinned above.
-      const REF_2D_DURATION: Record<string, number> = {
-        'revolve-01': 8, 'revolve-02': 7, 'revolve-03': 12, 'revolve-04': 10,
-        'field-prox-01': 14.3, 'field-prox-02': 12, 'field-prox-03': 16,
-        'field-prox-04': 15, 'field-prox-05': 14,
-        'magazine-01': 10, 'magazine-02': 12, 'magazine-03': 10, 'magazine-04': 10,
-        'magazine-05': 10, 'magazine-06': 10, 'magazine-07': 8, 'magazine-08': 10, 'magazine-09': 10,
-      };
-      const ref2dDuration = REF_2D_DURATION[id];
-      const isRef2dPreset = ref2dDuration !== undefined;
-      const wheelRefDuration = WHEEL_R_DURATION[id];
-      const isWheelRefPreset = wheelRefDuration !== undefined;
-      // The reference's Globe: its continuous presets run one CYCLE per
-      // its own Duration, so the clip is duration * cycles; the stepped ones
-      // author the clip outright. Same reasoning as Pulse and Flip above.
-      const GLOBE_R_DURATION: Record<string, number> = {
-        'globe-r01': 7, 'globe-r02': 6, 'globe-r03': 15, 'globe-r04': 10,
-        'globe-r05': 10, 'globe-r06': 15, 'globe-r07': 15, 'globe-r08': 10,
-        'globe-r09': 10, 'globe-r10': 9, 'globe-r11': 15, 'globe-r12': 15,
-        'globe-r13': 15, 'globe-r14': 15, 'globe-r15': 12, 'globe-r16': 10,
-      };
-      const globeRefDuration = GLOBE_R_DURATION[id];
-      const isGlobeRefPreset = globeRefDuration !== undefined;
-      // The reference's one 3D scene, three of its branches. Coil and
-      // Carousel 3D run its continuous model, so their clip is
-      // duration * cycles; the Ring steps per CARD, so its Duration is what
-      // fixes the seconds per slot. Same reasoning as Spinner and Orbit 3D.
-      const REF_3D_DURATION: Record<string, number> = {
-        'ring-r01': 12.8, 'ring-r02': 16, 'ring-r03': 12.8, 'ring-r04': 15, 'ring-r05': 15,
-        'ring-r06': 12.8, 'ring-r07': 12.8, 'ring-r08': 12.8, 'ring-r09': 12.8, 'ring-r10': 16,
-        'ring-r11': 12.8, 'ring-r12': 20, 'ring-r13': 12.8, 'ring-r14': 12.8, 'ring-r15': 20,
-        'coil-01': 10, 'coil-02': 10, 'coil-03': 10, 'coil-04': 15, 'coil-05': 12,
-        'coil-06': 12, 'coil-07': 20, 'coil-08': 15, 'coil-09': 24,
-        'carousel3d-01': 8, 'carousel3d-02': 9,
-        'carousel3d-03': 8, 'carousel3d-04': 12, 'carousel3d-05': 20,
-        'deck-r01': 7, 'deck-r02': 7, 'deck-r03': 7, 'deck-r04': 7, 'deck-r05': 10,
-        'deck-r06': 7, 'deck-r07': 7, 'deck-r08': 7, 'deck-r09': 10, 'deck-r10': 10,
-        'deck-r11': 10, 'deck-r12': 10,
-      };
-      const ref3dDuration = REF_3D_DURATION[id];
-      const isRef3dPreset = ref3dDuration !== undefined;
-      const runwayRefDuration = carouselReferenceDurations[id];
-      const isRunwayRefPreset = runwayRefDuration !== undefined;
-      const referenceAspect = (isSpinnerPreset || isStickerPreset || isPosterPreset || isArcPreset) ? '4:5'
-        : isOrbit3dPreset ? (ORBIT_3D_SQUARE.has(id) ? '1:1' : '4:5')
-          : isWheelRefPreset ? '1:1'
-            : isRunwayRefPreset || isRef2dPreset || isGlobeRefPreset || isRef3dPreset ? '3:4'
-              : null;
-      const referenceCanvas = referenceAspect ? dimsFor(referenceAspect) : null;
+      // What this preset asks the scene to be — clip length above all. The
+      // 141 lines of family tables that used to sit here now live in
+      // lib/presetScene.ts, where a template can also declare its own and skip
+      // the table entirely.
+      const wants = presetSceneFor(id);
+      const canvas = wants.aspect ? dimsFor(wants.aspect) : null;
       // A blank scene has no track to patch, so the first pick BECOMES Layer 1.
       // Without this the click would land on nothing and picking a template in a
       // new project would look broken.
@@ -533,29 +400,13 @@ export const useSceneStore = create<SceneState>((set, get) => ({
         : withTrack(s, s.activeTrackId, { templateId: id, values: defaultsFor(id), easing: easingFor(id) });
       return {
         ...layers,
-        // These reconstructed families have an intrinsic source ratio, just as
-        // their reference presets do. Users can still change it afterwards.
-        // Spinner takes 'auto' rather than one ratio for the whole family: the
-        // reference authors the card shape PER PRESET — square for Spinner 01-05
-        // and every Hinge, 4:3 for Spinner 06, 4:5 for all three Fans — and
-        // 'auto' is what defers to each template's own declared cardAspect.
-        // Pinning the family to 4:3 made every square preset a wide slab.
-        // Orbit 3D takes 'auto' for the same reason Spinner does: the reference
-        // authors the card shape per preset (square for most, 4:5 for the
-        // Lightroom drums, 9:16 for Bloom 05), and 'auto' is what defers to each
-        // template's own declared cardAspect. Any fixed shape here overrides it
-        // and every preset comes out the same proportion.
-        cardShape: isSpinnerPreset || isOrbit3dPreset || isArcPreset || isWheelRefPreset ? 'auto' : isStickerPreset ? '1:1' : isPosterPreset ? '4:5' : s.cardShape,
-        duration: isSpinnerPreset ? spinnerDuration : isStickerPreset ? stickerDuration : isPosterPreset ? posterDuration
-          : isPulseRefPreset ? pulseDuration : isFlipPreset ? 12 : isOrbit3dPreset ? orbitDuration
-            : isArcPreset ? arcDuration : isWheelRefPreset ? wheelRefDuration
-              : isRunwayRefPreset ? runwayRefDuration
-                : isRef2dPreset ? ref2dDuration : isGlobeRefPreset ? globeRefDuration
-                  : isRef3dPreset ? ref3dDuration : s.duration,
-        ...((isSpinnerPreset || isStickerPreset || isPosterPreset) && !s.background.userSet ? {
-          background: { ...s.background, source: 'color' as const, color: '#FFFFFF', gradient: false },
-        } : {}),
-        ...(referenceCanvas && referenceAspect ? { aspect: referenceAspect, ...referenceCanvas } : {}),
+        // Each of these is 'what the preset asked for, or leave it alone'.
+        cardShape: wants.cardShape ?? s.cardShape,
+        duration: wants.duration ?? s.duration,
+        ...(wants.fps !== undefined ? { fps: wants.fps } : {}),
+        // A background the person chose outranks the one the preset wants.
+        ...(wants.background && !s.background.userSet ? { background: { ...s.background, ...wants.background } } : {}),
+        ...(canvas && wants.aspect ? { aspect: wants.aspect, ...canvas } : {}),
         frame: 0,
       };
     }),

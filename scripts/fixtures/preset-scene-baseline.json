@@ -1,0 +1,3332 @@
+{
+ "_nota": "Capturado do setActiveTemplate ANTES da extracao. Ver scripts/verify-preset-scene.cjs.",
+ "_inicial": {
+  "duration": 8,
+  "aspect": "3:4",
+  "width": 810,
+  "height": 1080,
+  "cardShape": "auto"
+ },
+ "presets": {
+  "showcase-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "surface-wall-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "surface-cascade-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "surface-totem-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-totem-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "tunnel-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "helix3d-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "depth-stack-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "interactive-cards-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "interactive-cards-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "interactive-cards-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spinner-01": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "spinner-02": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "spinner-03": {
+   "duration": 64,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "spinner-04": {
+   "duration": 36,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "spinner-05": {
+   "duration": 64,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "spinner-06": {
+   "duration": 80,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "hinge-01": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "hinge-02": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "hinge-03": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "hinge-04": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "hinge-05": {
+   "duration": 15,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "fan-01": {
+   "duration": 24,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "fan-02": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "fan-03": {
+   "duration": 18,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "carousel3d-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel3d-02": {
+   "duration": 9,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel3d-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel3d-04": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel3d-05": {
+   "duration": 20,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "poster-01": {
+   "duration": 21,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "4:5",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "poster-02": {
+   "duration": 21,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "4:5",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "poster-03": {
+   "duration": 21,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "4:5",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "poster-04": {
+   "duration": 13,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "4:5",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "poster-05": {
+   "duration": 13,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "4:5",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "poster-06": {
+   "duration": 22,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "4:5",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "stickers-01": {
+   "duration": 36,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "1:1",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "stickers-02": {
+   "duration": 5,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "1:1",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "stickers-03": {
+   "duration": 13,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "1:1",
+   "bgSource": "color",
+   "bgColor": "#FFFFFF",
+   "bgGradient": false
+  },
+  "carousel": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r01": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r02": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r03": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r04": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r05": {
+   "duration": 13.799999999999999,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r06": {
+   "duration": 13.799999999999999,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r07": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r08": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r09": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r10": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r11": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r12": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r13": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r14": {
+   "duration": 12.400000000000002,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r15": {
+   "duration": 9.600000000000001,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r16": {
+   "duration": 9.600000000000001,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r17": {
+   "duration": 9.600000000000001,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "carousel-r18": {
+   "duration": 9.600000000000001,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "arc-01": {
+   "duration": 4.2,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "arc-02": {
+   "duration": 13.5,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "arc-03": {
+   "duration": 13.5,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-04": {
+   "duration": 20,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-05": {
+   "duration": 20,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-06": {
+   "duration": 18,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-07": {
+   "duration": 36,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-08": {
+   "duration": 36,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-09": {
+   "duration": 36,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-10": {
+   "duration": 20,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-11": {
+   "duration": 20,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-12": {
+   "duration": 11.25,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-13": {
+   "duration": 25,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-14": {
+   "duration": 7.5,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-15": {
+   "duration": 20,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-16": {
+   "duration": 20,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-17": {
+   "duration": 20,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-18": {
+   "duration": 30,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-19": {
+   "duration": 18,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-20": {
+   "duration": 18,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-21": {
+   "duration": 36,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-22": {
+   "duration": 36,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-23": {
+   "duration": 20,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-24": {
+   "duration": 10,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-25": {
+   "duration": 10,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-26": {
+   "duration": 10,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-3d-27": {
+   "duration": 12,
+   "aspect": "4:5",
+   "width": 864,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "showcase-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "showcase-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-spin-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-spin-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "orbit-spin-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "revolve-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "revolve-02": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "revolve-03": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "revolve-04": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stack-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stack-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stack-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stack-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-r01": {
+   "duration": 20,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-r02": {
+   "duration": 12,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-r03": {
+   "duration": 12,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-r04": {
+   "duration": 10,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wheel-r05": {
+   "duration": 12,
+   "aspect": "1:1",
+   "width": 1080,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-r01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-r02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-r03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-r04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wipe-07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stories-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stories-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stories-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "stories-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r01": {
+   "duration": 6,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r02": {
+   "duration": 4,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r03": {
+   "duration": 6,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r04": {
+   "duration": 6,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r05": {
+   "duration": 6,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r08": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r09": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flicker-r10": {
+   "duration": 3,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-08": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r01": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r02": {
+   "duration": 6,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r03": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r04": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r05": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r06": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r07": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r08": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r09": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r10": {
+   "duration": 9,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r11": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r12": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r13": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r14": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r15": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "globe-r16": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r01": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r03": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r04": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r05": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r06": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r07": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r12": {
+   "duration": 20,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r13": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r14": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r15": {
+   "duration": 20,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-01": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-02": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-03": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-04": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-05": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-06": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-07": {
+   "duration": 20,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-08": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coil-09": {
+   "duration": 24,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-images-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-images-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-images-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "spiral-images-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "helix3d-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "helix3d-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "tour-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "tour-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "tour-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "tour-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "gravity-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "gravity-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "gravity-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-r01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-r02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-r03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "parallax-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "scale-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "scale-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "scale-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "scale-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "scale-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "scale-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "bloom-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "bloom-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "bloom-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "bloom-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "proximity-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "proximity-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "proximity-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "proximity-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "proximity-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "proximity-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-prox-01": {
+   "duration": 14.3,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-prox-02": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-prox-03": {
+   "duration": 16,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-prox-04": {
+   "duration": 15,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "field-prox-05": {
+   "duration": 14,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "frames-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "frames-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "frames-07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "frames-08": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "wall-07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "grid-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "grid-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "grid-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "grid-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "grid-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "blank-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "canvas-gallery-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "canvas-gallery-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "canvas-gallery-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-04": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-05": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-06": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-08": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-09": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-10": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-11": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-12": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-13": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-14": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-15": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-16": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-17": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-18": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-19": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-20": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-21": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-22": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-23": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-24": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ticker-25": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "iso-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "iso-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "iso-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coverflow-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coverflow-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "coverflow-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r01": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r02": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r03": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r04": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r05": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r06": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r07": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r08": {
+   "duration": 7,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r09": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r10": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r11": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "deck-r12": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flip-01": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flip-02": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flip-03": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flip-04": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flip-05": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "flip-06": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-01": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-02": {
+   "duration": 12,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-03": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-04": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-05": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-06": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-07": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-08": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "magazine-09": {
+   "duration": 10,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ripple-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ripple-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ripple-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "box-01": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "box-02": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "box-03": {
+   "duration": 8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r02": {
+   "duration": 16,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r08": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r09": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r10": {
+   "duration": 16,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  },
+  "ring-r11": {
+   "duration": 12.8,
+   "aspect": "3:4",
+   "width": 810,
+   "height": 1080,
+   "cardShape": "auto",
+   "bgSource": "color",
+   "bgColor": "#1a1a1a",
+   "bgGradient": false
+  }
+ }
+}

@@ -163,6 +163,10 @@ export interface Template {
     catalog3d?: boolean;                      // visual family is genuinely spatial; display as "<group> 3D"
     catalogHidden?: boolean;                  // keep loading old scenes while hiding an unfinished preset from pickers
     cardAspect?: number | 'canvas';           // cover-crop shape: w/h ratio (default 4/5) or the canvas aspect (full-bleed)
+    // What this preset asks the SCENE to be when it is picked — clip length
+    // above all, because a motion authored in seconds runs at a tempo nobody
+    // chose at another duration. See lib/presetScene.ts.
+    scene?: PresetScene;
   };
   controls: ControlDef[];                     // its FULL own set
   // How many layers this template wants, when that is a consequence of the
@@ -283,4 +287,20 @@ export interface Effect {
   // `shader` continua sendo o primeiro passe, entao todo efeito de passe unico
   // segue valendo sem mudar nada.
   passes?: EffectShader[];
+}
+
+
+// ----- What a preset asks the SCENE to be when it is picked -----
+// A motion is authored against a clip length, and most ported families bake a
+// cadence in seconds, so the preset — not the store — is what should say how
+// long its clip is. A field left out means "leave that alone".
+// See lib/presetScene.ts, which also holds the fallback table for the presets
+// that do not declare one yet.
+export interface PresetScene {
+  duration?: number;                  // seconds of clip
+  fps?: number;
+  aspect?: string;                    // key of ASPECTS
+  cardShape?: string;                 // 'auto' or a CARD_SHAPES key
+  // Only honoured until the person picks a background of their own.
+  background?: { source: 'color'; color: string; gradient: boolean };
 }
