@@ -277,7 +277,10 @@ export default function AssetsPanel({ onEditAsset }: { onEditAsset: (id: string)
           onDragLeave={() => setDropActive(false)}
           onDrop={(e) => { e.preventDefault(); setDropActive(false); ingest(e.dataTransfer.files); }}
         >
-          {repeat ? 'Drop images or videos — a few are enough, they repeat' : `Drop images or videos to fill ${count} ${count === 1 ? 'slot' : 'slots'}`}
+          {/* Just the action. How many slots and whether they repeat is the
+              line below and the badge above; saying it here too made three
+              copies of the same fact. */}
+          Drop images or videos
           <input ref={inputRef} type="file" accept="image/*,video/*" multiple hidden onChange={(e) => e.target.files && ingest(e.target.files)} />
         </div>
 
@@ -502,10 +505,12 @@ export default function AssetsPanel({ onEditAsset }: { onEditAsset: (id: string)
                 onClick={() => openSlotPicker(i)}
               >
                 <span className="asset-idx">{i + 1}</span>
-                <span className="asset-thumb asset-thumb-empty">
+                {/* Index and + only. Every empty row used to repeat "Slot N /
+                    Drop or click to add"; the rows stay (each one is a drop
+                    target for a dragged asset), the copy does not. */}
+                <span className="asset-thumb asset-thumb-empty" title={`Add to slot ${i + 1}`}>
                   <AddIcon size={12}/>
                 </span>
-                <span className="mobile-slot-copy"><strong>Slot {i + 1}</strong><small>Drop or click to add</small></span>
               </li>
             )
           )}
