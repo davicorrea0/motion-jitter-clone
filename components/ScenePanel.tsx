@@ -243,16 +243,19 @@ export default function ScenePanel() {
       <>
           <div className="section-head">
             <span className="eyebrow">Camera</span>
-            <button type="button" className="badge" onClick={hasCamera ? resetSceneCamera : addCamera}>
-              {hasCamera ? "Remove" : "Add"}
-            </button>
+            {/* Only the way out lives up here. Adding one is the button in the
+                body below; an Add badge here as well was the same action
+                twice in the same eight lines. */}
+            {hasCamera && (
+              <button type="button" className="badge" onClick={resetSceneCamera}>Remove</button>
+            )}
           </div>
           {!hasCamera && (
             <div className="section-body">
               <div className="ctl-hint">Nothing is filming this scene. A camera lets you frame it from somewhere else, and travel across it while it plays.</div>
-              {/* A real button and not only the badge in the header: the badge
-                  is where you turn a camera OFF once you have one, and it is
-                  too quiet to be the way you discover you can have one. */}
+              {/* The one way in. The header badge only appears once there is a
+                  camera, to turn it OFF; it is too quiet to be the way you
+                  discover you can have one. */}
               <div className="ctl-row">
                 <div className="ctl-input cam-stop-actions">
                   <button type="button" className="badge cam-cta" onClick={addCamera}>Add a camera</button>
@@ -286,8 +289,9 @@ export default function ScenePanel() {
                 program than everything around it. Reported as "sem design com
                 cara de amador". Every row below is a ControlRow.
 
-                CHOOSING a move, not building one: see lib/cameraMoves. */}
-            <div className="ctl-section-title">Move</div>
+                CHOOSING a move, not building one: see lib/cameraMoves.
+                No MOVE title over it: the select's own label already says
+                Move, and the two stacked read as a stutter. */}
             <ControlRow
               def={{
                 // A select and not pills: six names do not fit across a
