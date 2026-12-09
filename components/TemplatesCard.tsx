@@ -150,6 +150,11 @@ export default function TemplatesCard({
   const matches = catalogTemplateList.filter(
     (t) => t.meta.name.toLowerCase().includes(q) || t.meta.group.toLowerCase().includes(q)
   );
+  // The Composes tab shares the search box, so it searches composes. It used
+  // to say "Search 248 templates" there and filter nothing.
+  const composeMatches = searching
+    ? customPresets.filter((p) => p.name.toLowerCase().includes(q))
+    : customPresets;
 
   const isFavorite = (id: string) => favoriteTemplateIds.includes(id);
   // Kept in heart order (oldest first), and silently skipping ids the current
@@ -175,7 +180,7 @@ export default function TemplatesCard({
           <span className="ico">
             <SearchIcon size={13}/>
           </span>
-          <input placeholder={`Search ${catalogTemplateList.length} templates`} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input placeholder={activeTab === 'custom' ? `Search ${customPresets.length} composes` : `Search ${catalogTemplateList.length} templates`} value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
       </div>
 
@@ -183,9 +188,11 @@ export default function TemplatesCard({
         {activeTab === 'custom' ? (
           customPresets.length === 0 ? (
             <div className="tpl-group-label">No composes yet — set up a scene, give it a camera, and save it here</div>
+          ) : composeMatches.length === 0 ? (
+            <div className="tpl-group-label">No compose matches “{query.trim()}”</div>
           ) : (
             <div className="tpl-grid">
-              {customPresets.map((p) => {
+              {composeMatches.map((p) => {
                 const base = templateList.find((t) => t.meta.id === p.templateId);
                 return (
                   <div
