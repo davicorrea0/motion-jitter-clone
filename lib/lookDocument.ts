@@ -1,6 +1,7 @@
 import { defaultsFor, easingFor, templates } from '@/templates';
 import { effects } from '@/effects';
 import type { EasingSpec } from '@/lib/easing';
+import { sanitizeSceneCamera, type SceneCameraState } from '@/lib/sceneCamera';
 import type { ActiveEffect, BackgroundSettings, SceneState } from '@/store/useSceneStore';
 
 // ----- A LOOK: the adjustable half of a scene, small enough to travel -----
@@ -17,7 +18,7 @@ import type { ActiveEffect, BackgroundSettings, SceneState } from '@/store/useSc
 //
 //   · the template, its values and its easing — the motion itself
 //   · the scene-level things that change the picture: card shape, canvas,
-//     duration, fps, background, effects
+//     duration, fps, background, effects, and the camera filming the scene
 //
 // What deliberately does NOT travel:
 //
@@ -45,6 +46,9 @@ export interface LookDocument {
   fps?: number;
   background?: BackgroundSettings;
   effects?: Array<Omit<ActiveEffect, 'instanceId'>>;
+  // Optional only because looks copied before the camera existed have none;
+  // such a look leaves the camera of the scene it lands in alone.
+  sceneCamera?: SceneCameraState;
 }
 
 // A URL is not a filesystem: browsers and chat clients start mangling links
@@ -63,7 +67,7 @@ function travelableBackground(bg: BackgroundSettings): BackgroundSettings {
 
 export function buildLook(s: Pick<SceneState,
   'activeTemplateId' | 'values' | 'easing' | 'cardShape' | 'aspect' | 'width' | 'height'
-  | 'duration' | 'fps' | 'background' | 'effects'>): LookDocument {
+  | 'duration' | 'fps' | 'background' | 'effects'> & Partial<Pick<SceneState, 'sceneCamera'>>): LookDocument {
   return {
     v: LOOK_VERSION,
     templateId: s.activeTemplateId,
@@ -79,6 +83,10 @@ export function buildLook(s: Pick<SceneState,
     effects: s.effects.map(({ effectId, enabled, values, scope }) => ({
       effectId, enabled, values: { ...values }, ...(scope ? { scope } : {}),
     })),
+    // Always written, a camera that is off included: the look says what the
+    // picture is, and pasting it over a scene that has a camera must take that
+    // camera away, or the two would not look the same.
+    sceneCamera: sanitizeSceneCamera(s.sceneCamera),
   };
 }
 
@@ -141,6 +149,10 @@ export function parseLook(raw: unknown): LookParse {
         ...(typeof e.scope === 'string' ? { scope: e.scope as ActiveEffect['scope'] } : {}),
       }));
   }
+  // Clamped and rebuilt from the declared controls, the same gate a saved
+  // scene goes through: a hand-edited link must not hand the renderer a zoom of
+  // 3405 or a stop with a hole in the path.
+  if (isObject(raw.sceneCamera)) look.sceneCamera = sanitizeSceneCamera(raw.sceneCamera);
   return { look };
 }
 

@@ -185,6 +185,52 @@ for (const bad of ['', '!!!!', 'YWJj', 'eyJ2IjoxfQ']) {
   cases += 3;
 }
 
+// ---- the camera filming the scene travels with the look ----
+{
+  const { SCENE_CAMERA_DEFAULTS, SCENE_CAMERA_ON, cameraStopKeys } = require('../lib/sceneCamera');
+  const t = catalogTemplateList[0];
+  const s0 = cameraStopKeys(0);
+  const s1 = cameraStopKeys(1);
+  const camera = {
+    ...SCENE_CAMERA_DEFAULTS, _camZoom: 150, _camPanX: -20, [SCENE_CAMERA_ON]: 1,
+    [s0.pad]: { x: -30, y: 10 }, [s0.zoom]: 120,
+    [s1.pad]: { x: 25, y: -15 }, [s1.zoom]: 180,
+    _camMove: 'push-in', _camMoveStops: 2,
+  };
+  const look = buildLook(sceneFor(t, { sceneCamera: camera }));
+  const back = decodeLook(encodeLook(look)).look;
+  assert.deepEqual(back.sceneCamera, look.sceneCamera, 'the camera survives the link');
+  assert.equal(back.sceneCamera._camZoom, 150);
+  assert.deepEqual(back.sceneCamera[s1.pad], { x: 25, y: -15 }, 'every stop travels');
+  assert.equal(back.sceneCamera[SCENE_CAMERA_ON], 1, 'a camera that is on arrives on');
+  assert.equal(back.sceneCamera._camMove, 'push-in', 'and remembers which move it was built from');
+
+  // A scene with no camera still writes one, the default: pasting that look
+  // over a scene that has a camera has to take the camera away.
+  const plain = buildLook(sceneFor(t));
+  assert.deepEqual(plain.sceneCamera, SCENE_CAMERA_DEFAULTS, 'no camera is written as the default camera');
+  assert.ok(!(SCENE_CAMERA_ON in plain.sceneCamera), 'and it is off');
+
+  // A link is hand-editable, so the camera goes through the same clamp a saved
+  // scene does.
+  const junk = parseLook({
+    v: LOOK_VERSION, templateId: t.meta.id, values: {}, easing: easingFor(t.meta.id),
+    sceneCamera: { _camZoom: 3405, [s0.pad]: { x: 999, y: 0 }, [s1.pad]: 'not a stop', [cameraStopKeys(2).pad]: { x: 1, y: 1 } },
+  }).look;
+  assert.equal(junk.sceneCamera._camZoom, 300, 'an out-of-range zoom is clamped');
+  assert.equal(junk.sceneCamera[s0.pad].x, 100, 'an out-of-range stop is clamped');
+  assert.ok(!(cameraStopKeys(2).pad in junk.sceneCamera), 'a hole in the path ends it, so nothing past the hole arrives');
+
+  // A look copied before the camera existed leaves the camera alone.
+  const antigo = parseLook({ v: LOOK_VERSION, templateId: t.meta.id, values: {}, easing: easingFor(t.meta.id) }).look;
+  assert.equal(antigo.sceneCamera, undefined, 'an old look carries no camera');
+  const store = require('fs').readFileSync(path.join(root, 'store/useSceneStore.ts'), 'utf8');
+  const from = store.indexOf('applyLook: (look) =>');
+  const apply = store.slice(from, store.indexOf('resetValues: () =>', from));
+  assert.ok(/look\.sceneCamera \?/.test(apply), 'applyLook has to apply the camera only when the look carries one');
+  cases += 12;
+}
+
 // ---- the query parameter is the one the link builder writes ----
 assert.equal(LOOK_PARAM, 'look');
 const deepLink = require('fs').readFileSync(path.join(root, 'components/TemplateDeepLink.tsx'), 'utf8');

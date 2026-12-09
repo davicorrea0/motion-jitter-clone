@@ -612,6 +612,7 @@ export const useSceneStore = create<SceneState>((set, get) => ({
             scope: e.scope ?? 'scene',
           })),
         } : {}),
+        ...(look.sceneCamera ? { sceneCamera: sanitizeSceneCamera(look.sceneCamera) } : {}),
         frame: 0,
       };
     }),
