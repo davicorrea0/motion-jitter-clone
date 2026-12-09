@@ -2939,18 +2939,21 @@ select.field {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 1px;
+  gap: 2px;
   flex: 0 0 auto;
 }
 
-/* every per-layer control: visibility, stacking, duplicate, remove */
+/* every per-layer control: visibility, stacking, duplicate, remove.
+   Label grey, not faint: at faint, and at a third of faint when disabled,
+   the stacking arrows and the bin read as empty space on a one-layer
+   project, so nothing said the row had controls at all. */
 .tl-lane-btn {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  color: var(--fg-faint);
+  color: var(--fg-label);
   border-radius: var(--r-seg);
   transition: color var(--t-fast), background var(--t-fast);
 }
@@ -2961,7 +2964,7 @@ select.field {
 }
 
 .tl-lane-btn:disabled {
-  opacity: 0.28;
+  opacity: 0.4;
   cursor: default;
 }
 
@@ -2970,7 +2973,7 @@ select.field {
 }
 
 .tl-lane.active .tl-lane-btn {
-  color: var(--fg-label);
+  color: var(--fg-body);
 }
 
 .tl-lane-order {
@@ -2980,11 +2983,11 @@ select.field {
 }
 
 .tl-lane-arrow {
-  width: 16px;
+  width: 18px;
   height: 12px;
   display: grid;
   place-items: center;
-  color: var(--fg-faint);
+  color: var(--fg-label);
   transition: color var(--t-fast);
 }
 
@@ -2993,7 +2996,7 @@ select.field {
 }
 
 .tl-lane-arrow:disabled {
-  opacity: 0.3;
+  opacity: 0.4;
   cursor: default;
 }
 
