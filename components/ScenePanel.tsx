@@ -5,6 +5,7 @@ import { useSceneStore } from '@/store/useSceneStore';
 import { catalogTemplateList, getTemplate } from '@/templates';
 import { ControlRow, controlVisible } from './Controls';
 import EasingPanel from './EasingPanel';
+import { useMobileInteractions } from './MobileInteractions';
 import TrackInspector from './TrackInspector';
 import {
   MAX_CAMERA_STOPS, SCENE_CAMERA_STOP_ZOOM,
@@ -25,6 +26,10 @@ const CUSTOM_LABEL = 'Custom';
 // Renders the SCENE + TIMING sections (no card wrapper — the page composes cards).
 export default function ScenePanel() {
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  // On desktop the duration lives in the timeline bar (the "8 s" field next to
+  // Layers), so a Timing section here was the same number twice. The phone
+  // transport has no such field, so there this stays the only place.
+  const mobile = useMobileInteractions();
   const activeTemplateId = useSceneStore((s) => s.activeTemplateId);
   const values = useSceneStore((s) => s.values);
   const setValue = useSceneStore((s) => s.setValue);
@@ -382,16 +387,20 @@ export default function ScenePanel() {
         </>
       )}
 
-      <div className="section-head"><span className="eyebrow">Timing</span></div>
-      <div className="section-body">
-        <ControlRow
-          def={{ key: '_duration', label: 'Duration', type: 'slider', min: 1, max: 60, step: 1, default: 8 }}
-          value={duration}
-          onChange={(v) => setDuration(Math.max(1, Number(v)))}
-        />
-      </div>
+      {mobile && (
+        <>
+          <div className="section-head"><span className="eyebrow">Timing</span></div>
+          <div className="section-body">
+            <ControlRow
+              def={{ key: '_duration', label: 'Duration', type: 'slider', min: 1, max: 60, step: 1, default: 8 }}
+              value={duration}
+              onChange={(v) => setDuration(Math.max(1, Number(v)))}
+            />
+          </div>
 
-      <div className="hairline" />
+          <div className="hairline" />
+        </>
+      )}
 
       <EasingPanel />
     </>
