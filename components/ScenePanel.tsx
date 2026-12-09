@@ -156,6 +156,20 @@ export default function ScenePanel() {
     return 'Layout';
   };
 
+  // A project with no layer has no scene to tune. Without this the panel drew
+  // the fallback template's controls over an empty values map: Count, Gap and
+  // the rest read NaN and Show had no option lit, on the very first screen.
+  if (trackCount === 0) {
+    return (
+      <>
+        <div className="section-head"><span className="eyebrow">Scene</span></div>
+        <div className="section-body">
+          <div className="ctl-hint">No layer yet. Pick a template to start.</div>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <div className="section-head">
