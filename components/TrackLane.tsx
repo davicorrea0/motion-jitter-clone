@@ -97,7 +97,7 @@ export default function TrackLane({
           title={track.visible ? 'Hide layer' : 'Show layer'}
           onClick={(e) => { e.stopPropagation(); toggleTrackVisible(track.id); }}
         >
-          {track.visible ? <EyeIcon size={13}/> : <EyeOffIcon size={13}/>}
+          {track.visible ? <EyeIcon size={14}/> : <EyeOffIcon size={14}/>}
         </button>
 
         {/* stacking order: up = drawn nearer the viewer (later in the array) */}
@@ -108,7 +108,7 @@ export default function TrackLane({
             disabled={index === trackCount - 1}
             onClick={(e) => { e.stopPropagation(); onReorder(index, index + 1); }}
           >
-            <ChevronUpIcon size={9}/>
+            <ChevronUpIcon size={10}/>
           </button>
           <button
             className="tl-lane-arrow"
@@ -116,7 +116,7 @@ export default function TrackLane({
             disabled={index === 0}
             onClick={(e) => { e.stopPropagation(); onReorder(index, index - 1); }}
           >
-            <ChevronDownIcon size={9}/>
+            <ChevronDownIcon size={10}/>
           </button>
         </div>
 
@@ -125,7 +125,7 @@ export default function TrackLane({
           title="Duplicate layer (offset)"
           onClick={(e) => { e.stopPropagation(); duplicateTrack(track.id); }}
         >
-          <DuplicateIcon size={12}/>
+          <DuplicateIcon size={13}/>
         </button>
 
         <button
@@ -134,7 +134,7 @@ export default function TrackLane({
           disabled={trackCount <= 1}
           onClick={(e) => { e.stopPropagation(); removeTrack(track.id); }}
         >
-          <TrashIcon size={12}/>
+          <TrashIcon size={13}/>
         </button>
       </div>
 

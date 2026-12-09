@@ -80,8 +80,9 @@ export default function CanvasPanel({ is3DMode = false }: { is3DMode?: boolean }
     <>
       <div className="section-head"><span className="eyebrow">Canvas</span></div>
       <div className="section-body">
+        {/* No DIMENSIONS title: CANVAS, then DIMENSIONS, then Aspect was
+            three headings stacked over one row of pills. */}
         <div className="ctl-section">
-          <div className="ctl-section-title">Dimensions</div>
           <div className="ctl-row">
             <label className="ctl-label">Aspect</label>
             <div className="pills aspect-pills">

@@ -5,6 +5,7 @@ import { useSceneStore } from '@/store/useSceneStore';
 import { catalogTemplateList, getTemplate } from '@/templates';
 import { ControlRow, controlVisible } from './Controls';
 import EasingPanel from './EasingPanel';
+import { useMobileInteractions } from './MobileInteractions';
 import TrackInspector from './TrackInspector';
 import {
   MAX_CAMERA_STOPS, SCENE_CAMERA_STOP_ZOOM,
@@ -25,6 +26,10 @@ const CUSTOM_LABEL = 'Custom';
 // Renders the SCENE + TIMING sections (no card wrapper — the page composes cards).
 export default function ScenePanel() {
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  // On desktop the duration lives in the timeline bar (the "8 s" field next to
+  // Layers), so a Timing section here was the same number twice. The phone
+  // transport has no such field, so there this stays the only place.
+  const mobile = useMobileInteractions();
   const activeTemplateId = useSceneStore((s) => s.activeTemplateId);
   const values = useSceneStore((s) => s.values);
   const setValue = useSceneStore((s) => s.setValue);
@@ -156,6 +161,20 @@ export default function ScenePanel() {
     return 'Layout';
   };
 
+  // A project with no layer has no scene to tune. Without this the panel drew
+  // the fallback template's controls over an empty values map: Count, Gap and
+  // the rest read NaN and Show had no option lit, on the very first screen.
+  if (trackCount === 0) {
+    return (
+      <>
+        <div className="section-head"><span className="eyebrow">Scene</span></div>
+        <div className="section-body">
+          <div className="ctl-hint">No layer yet. Pick a template to start.</div>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <div className="section-head">
@@ -224,16 +243,19 @@ export default function ScenePanel() {
       <>
           <div className="section-head">
             <span className="eyebrow">Camera</span>
-            <button type="button" className="badge" onClick={hasCamera ? resetSceneCamera : addCamera}>
-              {hasCamera ? "Remove" : "Add"}
-            </button>
+            {/* Only the way out lives up here. Adding one is the button in the
+                body below; an Add badge here as well was the same action
+                twice in the same eight lines. */}
+            {hasCamera && (
+              <button type="button" className="badge" onClick={resetSceneCamera}>Remove</button>
+            )}
           </div>
           {!hasCamera && (
             <div className="section-body">
               <div className="ctl-hint">Nothing is filming this scene. A camera lets you frame it from somewhere else, and travel across it while it plays.</div>
-              {/* A real button and not only the badge in the header: the badge
-                  is where you turn a camera OFF once you have one, and it is
-                  too quiet to be the way you discover you can have one. */}
+              {/* The one way in. The header badge only appears once there is a
+                  camera, to turn it OFF; it is too quiet to be the way you
+                  discover you can have one. */}
               <div className="ctl-row">
                 <div className="ctl-input cam-stop-actions">
                   <button type="button" className="badge cam-cta" onClick={addCamera}>Add a camera</button>
@@ -267,8 +289,9 @@ export default function ScenePanel() {
                 program than everything around it. Reported as "sem design com
                 cara de amador". Every row below is a ControlRow.
 
-                CHOOSING a move, not building one: see lib/cameraMoves. */}
-            <div className="ctl-section-title">Move</div>
+                CHOOSING a move, not building one: see lib/cameraMoves.
+                No MOVE title over it: the select's own label already says
+                Move, and the two stacked read as a stutter. */}
             <ControlRow
               def={{
                 // A select and not pills: six names do not fit across a
@@ -368,16 +391,20 @@ export default function ScenePanel() {
         </>
       )}
 
-      <div className="section-head"><span className="eyebrow">Timing</span></div>
-      <div className="section-body">
-        <ControlRow
-          def={{ key: '_duration', label: 'Duration', type: 'slider', min: 1, max: 60, step: 1, default: 8 }}
-          value={duration}
-          onChange={(v) => setDuration(Math.max(1, Number(v)))}
-        />
-      </div>
+      {mobile && (
+        <>
+          <div className="section-head"><span className="eyebrow">Timing</span></div>
+          <div className="section-body">
+            <ControlRow
+              def={{ key: '_duration', label: 'Duration', type: 'slider', min: 1, max: 60, step: 1, default: 8 }}
+              value={duration}
+              onChange={(v) => setDuration(Math.max(1, Number(v)))}
+            />
+          </div>
 
-      <div className="hairline" />
+          <div className="hairline" />
+        </>
+      )}
 
       <EasingPanel />
     </>
