@@ -179,8 +179,29 @@ input[type=range] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   padding: 17px var(--pad-sect) 7px;
   background: var(--card);
+}
+
+/* Title and badge each keep one line. At 1024px the columns are 182px inside,
+   and the scene select ran past the column edge while SCREEN CONTENT and its
+   1206 × 2622 broke into two ragged lines. A value badge now drops under the
+   title whole when the two do not fit, and the scene picker, which is a
+   menu of names, shrinks with an ellipsis instead (min-width: 0 is what lets
+   a select go below its longest option; basis 0 keeps it from wrapping). */
+.section-head > .eyebrow,
+.section-head > .badge {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.section-head > select.badge {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: max-content;
+  text-overflow: ellipsis;
 }
 
 .section-body {
@@ -761,6 +782,10 @@ input[type=range] {
 
 .tpl-name {
   flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tpl-group-count {
@@ -5597,6 +5622,7 @@ select.field {
    tokens, and no colour is introduced. */
 .rb-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -5889,7 +5915,9 @@ select.field {
   background-color: var(--card-inset);
   color: var(--fg-body);
   font-size: var(--fs-ui);
-  padding: 0 var(--gap-tight);
+  /* Room on the right for the select chevron (drawn at right 10px), which
+     sat on top of the last letter of "Gradient". */
+  padding: 0 22px 0 var(--gap-tight);
   cursor: pointer;
 }
 
@@ -5980,7 +6008,9 @@ select.field {
 .gradient-ramp {
   position: relative;
   height: var(--ctl-h);
-  margin: 0 calc(var(--gap-tight) / 2) var(--ctl-h);
+  /* Inset by half a stop, so a stop centred on 0% or 100% ends flush with
+     the column instead of hanging past it (it ran off the right panel). */
+  margin: 0 calc((var(--ctl-h) - var(--gap-tight)) / 2) var(--ctl-h);
   border-radius: var(--r-ctrl);
   border: 1px solid var(--line);
   cursor: copy;
