@@ -308,7 +308,7 @@ export default function TemplatesCard({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                   >
-                    <span className="tpl-name">{name}</span>
+                    <span className="tpl-name" title={name}>{name}</span>
                     {/* A family is new if any of its presets is, so the marker
                         shows on the collapsed list without opening the group. */}
                     {items.some((t) => t.meta.isNew) && <span className="tpl-new-inline">NEW</span>}
