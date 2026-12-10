@@ -5,9 +5,11 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { catalogTemplateList } from '@/templates';
 import { useProjectStore } from '@/store/useProjectStore';
 import { useSceneStore } from '@/store/useSceneStore';
+import { decodeLook, LOOK_PARAM } from '@/lib/lookDocument';
 
 /**
  * `/library?tpl=<template-id>` — a shareable link to one preset.
+ * `/library?look=<payload>` — the same, carrying the values on top of it.
  *
  * Rendered by the Library route, not by EditorShell: the group layout owns the
  * WebGL context and must not gain a Suspense boundary for a query param. Renders
@@ -29,7 +31,12 @@ export const TEMPLATE_PARAM = 'tpl';
 const catalogIds = new Set(catalogTemplateList.map((t) => t.meta.id));
 
 export default function TemplateDeepLink() {
-  const requested = useSearchParams().get(TEMPLATE_PARAM);
+  const params = useSearchParams();
+  const requested = params.get(TEMPLATE_PARAM);
+  // A look is the same kind of link with the tweaks inside it, so it lands
+  // through the same guards: after boot, into the 2D project, once, and with
+  // the URL cleaned afterwards.
+  const look = params.get(LOOK_PARAM);
   const router = useRouter();
   const pathname = usePathname();
   const booted = useProjectStore((s) => s.booted);
@@ -38,8 +45,11 @@ export default function TemplateDeepLink() {
   const applied = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!requested) { applied.current = null; return; }
-    if (applied.current === requested) return;
+    // The look wins when both are present: it CONTAINS a template id, so
+    // honouring `tpl` as well would reset the values the look just brought.
+    const wanted = look ? `look:${look}` : requested;
+    if (!wanted) { applied.current = null; return; }
+    if (applied.current === wanted) return;
 
     // Gate on the store, never on effect ordering. This component's effects run
     // BEFORE EditorShell's — it is a child of the group layout — so on a cold
@@ -52,8 +62,17 @@ export default function TemplateDeepLink() {
 
     // Marked applied even when the id is unknown: a stale or hand-typed link is
     // answered by leaving the scene alone and cleaning the URL, not by retrying.
-    applied.current = requested;
-    if (catalogIds.has(requested)) useSceneStore.getState().setActiveTemplate(requested);
+    applied.current = wanted;
+    if (look) {
+      // A damaged or foreign look is answered by leaving the scene alone. There
+      // is no UI to put the reason in — this component renders nothing — and
+      // wiping someone's scene because a forwarded link got truncated would be
+      // the worse failure by far.
+      const { look: doc } = decodeLook(look);
+      if (doc) useSceneStore.getState().applyLook(doc);
+    } else if (requested && catalogIds.has(requested)) {
+      useSceneStore.getState().setActiveTemplate(requested);
+    }
 
     // Take the param back out, so a reload cannot re-apply a pick over whatever
     // the user chose since — the one way a link could destroy work silently.
@@ -62,7 +81,7 @@ export default function TemplateDeepLink() {
     // address bar on an in-app navigation while a cold load looked fine.
     // `scroll: false` keeps the editor from jumping.
     router.replace(pathname, { scroll: false });
-  }, [requested, booted, activeId, projects, router, pathname]);
+  }, [requested, look, booted, activeId, projects, router, pathname]);
 
   return null;
 }

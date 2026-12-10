@@ -16,6 +16,7 @@ import {
   CAMERA_MOVE_STOPS, CUSTOM_MOVE, cameraMoveById, cameraMovePatch,
 } from '@/lib/cameraMoves';
 import CameraPathGrid from './CameraPathGrid';
+import LookActions from './LookActions';
 import type { ControlDef } from '@/lib/types';
 
 // The entry in the Move row that is not a move: it says the stops came from
@@ -173,6 +174,9 @@ export default function ScenePanel() {
         </select>
       </div>
       <div className="section-body">
+        {/* Copy / paste / share the whole look. First thing in the section
+            because it acts on everything below it. */}
+        <LookActions />
         {/* With more than one layer, make it explicit that these controls edit
             the SELECTED layer's motion, not the whole scene's. */}
         {trackCount > 1 && (
